@@ -16,8 +16,13 @@
 		<meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+		<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+
+		<!-- Preload the main logo so the header paints with the brand mark present -->
+		<link rel="preload" as="image" href="/logo.png" fetchpriority="high" />
 
 		<!--
 			Fonts are self-hosted from /fonts (see src/fonts.css) — no third-party

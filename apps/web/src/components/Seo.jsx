@@ -157,9 +157,10 @@ export const organizationSchema = () => {
     url: SITE.url,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE.url}/favicon.svg`,
-      width: 512,
-      height: 512,
+      url: `${SITE.url}/logo.png`,
+      width: 1200,
+      height: 421,
+      caption: `${SITE.legalName} logo`,
     },
     image: `${SITE.url}/og-default.png`,
     description: SITE.description,
