@@ -40,7 +40,11 @@ module.exports = {
           DEFAULT: "hsl(var(--brand))",
           soft: "hsl(var(--brand) / 0.12)",
           cyan: "hsl(var(--brand-cyan))",
+          /* --brand-indigo replaces --brand-violet; the `violet` alias is
+             kept so existing className references still resolve. */
           violet: "hsl(var(--brand-violet))",
+          indigo: "hsl(var(--brand-indigo))",
+          red: "hsl(var(--brand-red))",
           pink: "hsl(var(--brand-pink))",
           lime: "hsl(var(--brand-lime))",
           amber: "hsl(var(--brand-amber))",

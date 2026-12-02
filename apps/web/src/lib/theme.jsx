@@ -31,8 +31,14 @@ export const ThemeProvider = ({ children }) => {
     root.classList.toggle('dark', theme === 'dark');
     root.style.colorScheme = theme;
 
+    /*
+      Keep the OS chrome colour in step with the active theme.
+      Dark: app background. Light: the brand blue from the logo (#0B4FE6),
+      not a neutral — so the browser bar reads "Market Ai" even before the
+      page content paints.
+    */
     const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#05070f' : '#f7f9fc');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#05070f' : '#0B4FE6');
 
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);

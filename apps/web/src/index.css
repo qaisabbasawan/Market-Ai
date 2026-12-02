@@ -30,10 +30,23 @@
     --border: 220 20% 88%;
     --input: 220 20% 88%;
 
-    /* Brand ramp */
-    --brand: 224 80% 52%;
-    --brand-cyan: 190 85% 38%;
-    --brand-violet: 265 72% 55%;
+    /* ---- Brand ramp — tuned to the Market Ai Swiss-cross wordmark ----
+       - --brand is the deep blue of the M glyph (#0B4FE6-ish).
+       - --brand-cyan is the bright cyan highlight along the M's leading
+         edge (#2CD1FF-ish).
+       - --brand-indigo (was --brand-violet) is a deeper royal-blue
+         bookend for three-stop gradients — keeps the whole ramp in the
+         logo's blue family instead of drifting to purple.
+       - --brand-red is the Swiss-cross red, reserved for the small set
+         of places where we want a national-identity accent (buttons
+         inside a "Swiss" context, flag chips, highlight dots). It is
+         NOT a general-purpose accent and should never replace the blue
+         ramp wholesale. */
+    --brand: 221 92% 47%;
+    --brand-cyan: 196 95% 56%;
+    --brand-violet: 226 85% 36%;
+    --brand-indigo: 226 85% 36%;
+    --brand-red: 5 77% 48%;
     --brand-pink: 330 78% 52%;
     --brand-lime: 88 62% 38%;
     --brand-amber: 32 92% 46%;
@@ -93,9 +106,12 @@
     --border: 220 28% 17%;
     --input: 220 28% 17%;
 
-    --brand: 224 92% 62%;
-    --brand-cyan: 187 92% 56%;
-    --brand-violet: 265 88% 68%;
+    /* Dark-mode brand ramp — same hues as light, lifted in L for contrast */
+    --brand: 221 100% 62%;
+    --brand-cyan: 196 100% 65%;
+    --brand-violet: 224 88% 46%;
+    --brand-indigo: 224 88% 46%;
+    --brand-red: 5 85% 58%;
     --brand-pink: 330 86% 64%;
     --brand-lime: 84 76% 52%;
     --brand-amber: 38 96% 60%;
