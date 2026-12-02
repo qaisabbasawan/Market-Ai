@@ -8,7 +8,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-import Seo, { faqSchema, organizationSchema, websiteSchema } from '@/components/Seo.jsx';
+import Seo, {
+  faqSchema,
+  organizationSchema,
+  webPageSchema,
+  websiteSchema,
+} from '@/components/Seo.jsx';
 import SectionHeading from '@/components/SectionHeading.jsx';
 import ServiceIndex from '@/components/ServiceIndex.jsx';
 import FaqAccordion from '@/components/FaqAccordion.jsx';
@@ -54,7 +59,16 @@ const HomePage = () => {
         path="/"
         description={SITE.description}
         keywords="AI agency Switzerland, digital agency Zurich, web development Geneva, SEO agency Switzerland, digital marketing Basel, business intelligence Bern"
-        schema={[organizationSchema(), websiteSchema(), faqSchema(HOME_FAQS)]}
+        schema={[
+          organizationSchema(),
+          websiteSchema(),
+          webPageSchema({
+            title: `${SITE.name} — ${SITE.tagline}`,
+            description: SITE.description,
+            path: '/',
+          }),
+          faqSchema(HOME_FAQS),
+        ]}
       />
 
       {/* ================= HERO ================= */}

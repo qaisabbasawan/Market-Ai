@@ -73,14 +73,72 @@ ${routes
 </urlset>
 `;
 
-const robots = `# ${SITE.legalName}
+/*
+  robots.txt — written for classic search engines AND the current wave of
+  AI/LLM answer engines. Every bot we want to be cited by is named with an
+  explicit Allow so an upstream aggregator cannot quietly block us by
+  tightening the default. The /hcgi/ block is the one place with nothing
+  worth indexing.
+*/
+const aiCrawlers = [
+  'GPTBot',              // OpenAI — training
+  'OAI-SearchBot',       // OpenAI — ChatGPT Search / SearchGPT
+  'ChatGPT-User',        // OpenAI — on-demand fetches from ChatGPT
+  'ClaudeBot',           // Anthropic — Claude
+  'Claude-Web',          // Anthropic — Claude browsing
+  'anthropic-ai',        // Anthropic — legacy UA
+  'PerplexityBot',       // Perplexity — indexing
+  'Perplexity-User',     // Perplexity — on-demand
+  'Google-Extended',     // Google — Gemini / AI Overviews opt-in
+  'GoogleOther',         // Google — research crawlers
+  'Googlebot',           // Google — classic search
+  'Bingbot',             // Microsoft — classic + Copilot
+  'DuckAssistBot',       // DuckDuckGo AI
+  'Applebot',            // Apple — Spotlight / Siri
+  'Applebot-Extended',   // Apple — Apple Intelligence opt-in
+  'Amazonbot',           // Amazon — Alexa / Rufus
+  'Meta-ExternalAgent',  // Meta AI
+  'MistralAI-User',      // Mistral — Le Chat
+  'YouBot',              // You.com
+  'cohere-ai',           // Cohere
+  'CCBot',               // Common Crawl (feeds many models)
+  'Bytespider',          // ByteDance / Doubao
+  'DeepSeekBot',         // DeepSeek
+];
+
+const aiBlock = aiCrawlers
+  .map(
+    (ua) => `User-agent: ${ua}
+Allow: /
+Disallow: /hcgi/
+Crawl-delay: 1
+`,
+  )
+  .join('\n');
+
+const robots = `# ${SITE.legalName} — ${SITE.url}
+# Updated: ${today}
+
+# Default policy for every crawler
 User-agent: *
 Allow: /
-
-# Nothing here is worth crawling
 Disallow: /hcgi/
+Disallow: /*?*utm_
+Disallow: /*?*gclid
+Disallow: /*?*fbclid
+Disallow: /*?_rev=
+Crawl-delay: 1
 
+# ---- AI / LLM answer engines (explicitly allowed) ----
+${aiBlock}
+# Sitemaps and LLM hints
 Sitemap: ${SITE.url}/sitemap.xml
+# llms.txt and llms-full.txt are machine-readable site summaries aimed at
+# large language models — see https://llmstxt.org
+# llms: ${SITE.url}/llms.txt
+# llms-full: ${SITE.url}/llms-full.txt
+
+Host: ${SITE.url.replace(/^https?:\/\//, '')}
 `;
 
 writeFileSync(resolve(publicDir, 'sitemap.xml'), sitemap, 'utf8');
