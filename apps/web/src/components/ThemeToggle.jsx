@@ -18,7 +18,7 @@ const ThemeToggle = ({ className }) => {
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       className={cn(
-        'relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-border bg-[hsl(var(--glass-bg)/var(--glass-alpha))] backdrop-blur transition-colors duration-300 hover:border-brand/50',
+        'tap-target relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-border bg-[hsl(var(--glass-bg)/var(--glass-alpha))] backdrop-blur transition-colors duration-300 hover:border-brand/50',
         className
       )}
     >

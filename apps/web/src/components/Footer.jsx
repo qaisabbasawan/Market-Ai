@@ -172,6 +172,8 @@ const Footer = () => {
                 id="footer-newsletter"
                 type="email"
                 name="email"
+                inputMode="email"
+                autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@company.ch"

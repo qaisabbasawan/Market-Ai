@@ -447,10 +447,20 @@
   }
 
   .form-input-base {
-    @apply w-full rounded-xl px-4 py-3 text-[0.9375rem] transition-all duration-300 ease-swift;
+    /*
+      16px min font-size on phones so Safari does not zoom the page on tap —
+      the compact 15px is kept for sm+ screens where the keyboard-zoom bug
+      does not apply.
+    */
+    @apply w-full rounded-xl px-4 py-3 text-base transition-all duration-300 ease-swift sm:text-[0.9375rem];
     background: hsl(var(--surface-raised) / 0.7);
     border: 1px solid hsl(var(--border));
     color: hsl(var(--foreground));
+    /* Bump touch targets on touchscreens (phones, tablets) so thumbs hit
+       cleanly; mice keep the dense layout. */
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
   }
 
   .form-input-base::placeholder {
@@ -609,6 +619,75 @@
    ========================================================================== */
 
 @layer utilities {
+  /* ================================================================
+     MOBILE UX HELPERS
+     Applied by hand where each rule matters (form inputs, big figures,
+     touch headers, fixed bottom bars) rather than globally, so the
+     dense desktop layout is untouched.
+     ================================================================ */
+
+  /*
+    Enforce a minimum 44×44 CSS-pixel touch target on touchscreens only.
+    Mouse users keep the original dense hit area. Pair with inline-flex
+    or grid centring so the icon stays visually where it was.
+  */
+  .tap-target {
+    @media (pointer: coarse) {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  /*
+    Bottom padding that stays clear of the iPhone home indicator. Apply
+    to any fixed/sticky bottom bar (mobile nav, floating CTA, toast
+    stack) so the last row isn't covered.
+  */
+  .safe-pb {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+  .safe-pt {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  }
+
+  /*
+    Keep a big figure (e.g. "+247%", "CHF 4.2M") on a single line and
+    shrink it a touch on narrow phones so the plus/currency never
+    orphans onto its own row inside a card.
+  */
+  .no-wrap-figure {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    @media (max-width: 639px) {
+      font-size: 0.92em;
+      letter-spacing: -0.015em;
+    }
+  }
+
+  /*
+    Skip-to-content link. Visually hidden until focused, then docks at
+    the top-left so keyboard users can jump past the header.
+  */
+  .skip-to-content {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    border-radius: 0.625rem;
+    background: hsl(var(--brand));
+    color: hsl(var(--primary-foreground));
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-150%);
+    transition: transform 150ms ease-out;
+  }
+  .skip-to-content:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid hsl(var(--brand-cyan));
+    outline-offset: 2px;
+  }
+
   /* --- Typography helpers --- */
   .font-azonix {
     font-family: "Clash Display", Satoshi, system-ui, sans-serif;

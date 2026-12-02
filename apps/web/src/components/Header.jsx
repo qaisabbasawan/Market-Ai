@@ -239,7 +239,7 @@ const Header = () => {
                 onClick={() => setMobileOpen((open) => !open)}
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileOpen}
-                className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground transition-colors hover:border-brand/50 lg:hidden"
+                className="tap-target grid h-11 w-11 place-items-center rounded-full border border-border text-foreground transition-colors hover:border-brand/50 lg:hidden"
               >
                 {mobileOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
               </button>

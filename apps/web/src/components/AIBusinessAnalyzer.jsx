@@ -473,6 +473,7 @@ const AIBusinessAnalyzer = () => {
               id="analyzer-phone"
               label="Phone number"
               type="tel"
+              inputMode="tel"
               icon={Phone}
               placeholder="+41 78 123 45 67"
               value={form.phone}

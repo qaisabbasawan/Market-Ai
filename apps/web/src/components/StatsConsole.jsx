@@ -159,7 +159,7 @@ const StatsConsole = ({ stats, className }) => {
 
                 {/* Value */}
                 <span className="flex items-baseline justify-between gap-4 md:justify-end">
-                  <span className="text-gradient-blue-cyan font-display text-[clamp(2rem,5vw,2.75rem)] font-medium leading-none tracking-[-0.03em]">
+                  <span className="text-gradient-blue-cyan no-wrap-figure font-display text-[clamp(2rem,5vw,2.75rem)] font-medium leading-none tracking-[-0.03em]">
                     <Counter
                       value={stat.value}
                       decimals={stat.decimals ?? 0}

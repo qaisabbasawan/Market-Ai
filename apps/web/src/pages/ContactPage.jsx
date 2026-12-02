@@ -208,6 +208,7 @@ const ContactPage = () => {
                       <input
                         id="phone"
                         type="tel"
+                        inputMode="tel"
                         autoComplete="tel"
                         placeholder="+41 78 123 45 67"
                         className="form-input-base"

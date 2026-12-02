@@ -120,9 +120,18 @@ function App() {
         <ScrollProgress />
         <Cursor />
 
+        {/*
+          Skip-to-content link for keyboard and screen-reader users. Invisible
+          until focused, then jumps past the header's nav, mega-menu and
+          theme toggle straight to the page content.
+        */}
+        <a href="#main" className="skip-to-content">
+          Skip to content
+        </a>
+
         <div className="flex min-h-screen flex-col">
           <Header />
-          <main id="main" className="flex-1">
+          <main id="main" tabIndex="-1" className="flex-1 scroll-mt-24 focus:outline-none">
             <AnimatedRoutes />
           </main>
           <Footer />

@@ -104,6 +104,7 @@ const InquiryForm = ({
               <input
                 id={`${id}-phone`}
                 type="tel"
+                inputMode="tel"
                 autoComplete="tel"
                 placeholder={SITE.phone}
                 className="form-input-base"
