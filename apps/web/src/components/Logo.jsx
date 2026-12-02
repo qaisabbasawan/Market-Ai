@@ -33,7 +33,7 @@ const Logo = ({ className, onClick, compact = false }) => (
         alt="Market Ai Switzerland"
         decoding="async"
         fetchPriority="high"
-        className="h-9 w-9 shrink-0 object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+        className="h-[72px] w-[72px] shrink-0 object-contain transition-transform duration-500 ease-out group-hover:scale-105"
       />
     ) : (
       <img
@@ -43,7 +43,7 @@ const Logo = ({ className, onClick, compact = false }) => (
         alt="Market Ai Switzerland"
         decoding="async"
         fetchPriority="high"
-        className="h-9 w-auto shrink-0 object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] sm:h-10"
+        className="h-[72px] w-auto shrink-0 object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] sm:h-20"
       />
     )}
   </Link>
