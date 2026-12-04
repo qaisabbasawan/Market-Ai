@@ -14,6 +14,70 @@
 	RewriteRule ^ index.html [L]
 </IfModule>
 
+# ============================================================================
+# COMPRESSION
+# Gzip every text-based asset on the fly. Brotli is better but isn't guaranteed
+# on Hostinger shared hosting; mod_deflate is universally available. Hashed
+# assets live forever (see below), so the cost is paid once per visitor.
+# ============================================================================
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+	AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+	AddOutputFilterByType DEFLATE application/xml application/rss+xml application/atom+xml
+	AddOutputFilterByType DEFLATE application/xhtml+xml application/wasm
+	AddOutputFilterByType DEFLATE image/svg+xml image/x-icon
+	AddOutputFilterByType DEFLATE font/ttf font/otf application/vnd.ms-fontobject
+	# WOFF/WOFF2 are already compressed — do not re-encode them.
+</IfModule>
+
+# Serve pre-compressed .br / .gz files when the client supports them and the
+# file exists alongside the uncompressed version (Hostinger's build pipeline
+# can emit these; Vite can too via a plugin — this block is a no-op when the
+# sibling files don't exist).
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	# Brotli
+	RewriteCond %{HTTP:Accept-Encoding} br
+	RewriteCond %{REQUEST_FILENAME}\.br -s
+	RewriteRule ^(.*)$ $1.br [QSA,L]
+	# Gzip fallback
+	RewriteCond %{HTTP:Accept-Encoding} gzip
+	RewriteCond %{REQUEST_FILENAME}\.gz -s
+	RewriteRule ^(.*)$ $1.gz [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+	# The precompressed files need the right Content-Encoding and Vary header.
+	<FilesMatch "\.(js|css|svg|html|json|xml|txt)\.gz$">
+		Header set Content-Encoding gzip
+		Header append Vary Accept-Encoding
+	</FilesMatch>
+	<FilesMatch "\.(js|css|svg|html|json|xml|txt)\.br$">
+		Header set Content-Encoding br
+		Header append Vary Accept-Encoding
+	</FilesMatch>
+</IfModule>
+
+# Make sure the right MIME type is sent so pre-compressed files don't load
+# as application/octet-stream and the browser falls back to re-requesting.
+<IfModule mod_mime.c>
+	AddType application/javascript .js
+	AddType text/css              .css
+	AddType image/svg+xml         .svg
+	AddType application/json      .json
+	AddType image/webp            .webp
+	AddType image/avif            .avif
+	AddType font/woff2            .woff2
+	AddType application/manifest+json .webmanifest
+	RemoveType .gz
+	RemoveType .br
+</IfModule>
+
+# ============================================================================
+# CACHING
+# Hashed assets get an immutable year; the HTML document must revalidate
+# every time because it names the hashed assets.
+# ============================================================================
 <IfModule mod_headers.c>
 	# HTML must revalidate every time. It names the hashed asset files, so a
 	# cached copy pins visitors to a previous build — the old default here put
@@ -28,6 +92,52 @@
 
 	# Fonts are hashed by filename too and change even less often.
 	<If "%{REQUEST_URI} =~ m#^/fonts/.*$#">
-		Header set Cache-Control "public, max-age=31536000"
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</If>
+
+	# Static logo and icon assets in /public — rename to change, so a year.
+	<If "%{REQUEST_URI} =~ m#^/(logo|logo-light|icon-\d+|favicon-\d+|apple-touch-icon)\.(png|svg|webp)$#">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</If>
+
+	# favicon.ico and manifest are small and can change without a filename
+	# bump — short cache so updates land within a day.
+	<If "%{REQUEST_URI} =~ m#^/(favicon\.(ico|svg)|site\.webmanifest)$#">
+		Header set Cache-Control "public, max-age=86400"
+	</If>
+
+	# llms.txt, robots.txt and the sitemap change often enough to warrant a
+	# short cache — a few hours so crawlers see updates quickly.
+	<If "%{REQUEST_URI} =~ m#^/(robots\.txt|sitemap.*\.xml|llms.*\.txt)$#">
+		Header set Cache-Control "public, max-age=3600"
 	</If>
 </IfModule>
+
+# ============================================================================
+# SECURITY HEADERS
+# Low-risk, high-value — won't break the app and lift the Lighthouse best-
+# practices score. HSTS stays off unless the whole site runs behind HTTPS
+# with no subdomain gaps.
+# ============================================================================
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
+	Header set X-Frame-Options "SAMEORIGIN"
+	Header set Referrer-Policy "strict-origin-when-cross-origin"
+	Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+	Header set Cross-Origin-Opener-Policy "same-origin"
+
+	# Strip the "Server: Apache/x.y.z" fingerprint if the directive is allowed
+	# here. If Hostinger forbids it in .htaccess, mod_headers silently ignores
+	# the line — nothing to clean up.
+	Header unset X-Powered-By
+	Header unset Server
+</IfModule>
+
+# ============================================================================
+# ETag — turn off; the content-hash filename + Cache-Control above does the
+# job and ETag adds a round-trip revalidation we do not need.
+# ============================================================================
+<IfModule mod_headers.c>
+	Header unset ETag
+</IfModule>
+FileETag None
